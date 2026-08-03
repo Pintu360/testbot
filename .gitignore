@@ -1,0 +1,62 @@
+# ==========================================================
+#  Project-root ignore rules.
+#
+#  This file must exist at the repository root, not just in bot/.
+#  A .gitignore only governs its own directory and below, and the
+#  things worth protecting live at the ROOT:
+#
+#    .env          <- README says `cp bot/.env.example .env` (root)
+#    cookies.txt   <- COOKIES_FILE default, anchored to BASE_DIR (root)
+#    data/         <- SQLite database, anchored to BASE_DIR (root)
+#    downloads/    <- media scratch space, anchored to BASE_DIR (root)
+#    logs/         <- rotating log files, anchored to BASE_DIR (root)
+#
+#  bot/.gitignore cannot cover any of those. Without this file the
+#  first `git add .` commits a live BOT_TOKEN.
+# ==========================================================
+
+# ---------- Secrets: never commit ----------
+.env
+.env.*
+!.env.example
+cookies.txt
+*.pem
+*.key
+
+# ---------- Runtime state ----------
+data/
+downloads/
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+.Python
+
+# ---------- Tooling caches ----------
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------- Editors / OS ----------
+# .vscode/ is deliberately NOT ignored: launch.json and tasks.json are
+# shared project config. Only the per-user local override is excluded.
+.vscode/settings.local.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

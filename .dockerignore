@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime state - must never be baked into the image
+data/
+downloads/
+logs/
+*.db
+*.sqlite3
+
+# Secrets
+.env
+cookies.txt
+
+.git/
+.gitignore
+README.md
+LICENSE
